@@ -11,6 +11,17 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
+# The fixtures are Chinese but a CI console may use a legacy code page
+# (cp1252 on English Windows).  Diagnostic prints must never be able to abort
+# the run, so make the streams replace unencodable characters instead of
+# raising UnicodeEncodeError.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        try:
+            _stream.reconfigure(errors="backslashreplace")
+        except Exception:  # pragma: no cover - exotic replacement streams
+            pass
+
 import lexicon  # noqa: E402
 
 
