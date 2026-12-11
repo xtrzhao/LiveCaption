@@ -147,3 +147,12 @@ LiveCaption\
 # 控制台输出详细日志
 .venv\Scripts\python.exe app.py --debug
 ```
+
+## 许可证
+
+本项目以 [MIT 许可证](LICENSE) 发布，Copyright (c) 2026 xtrzhao。
+
+你可以自由使用、修改、分发本项目，包括商业用途，只需保留版权声明和许可声明。
+
+第三方依赖遵循各自的许可证：`faster-whisper`、`ctranslate2`、`pypinyin`、`webrtcvad-wheels` 为 MIT；`av`、`SoundCard`、`numpy`、`scipy` 为 BSD 系；`opencc-python-reimplemented` 为 Apache-2.0；`PySide6`（Qt）为 LGPL-3.0。本项目以动态方式使用 PySide6，未修改其源码。
+
