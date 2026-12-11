@@ -20,6 +20,14 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      # The tests only need pypinyin (see tests/test_text.py); the GUI, audio
+      # and GPU stack is deliberately not installed on CI.
+      - name: Install test dependencies
+        shell: pwsh
+        run: python -m pip install --disable-pip-version-check pypinyin==0.55.0
 
       - name: Compile every module
         shell: pwsh
