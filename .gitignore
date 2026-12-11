@@ -1,0 +1,44 @@
+# Runtime data created by the app: user config, logs, lock file, downloaded models
+data/
+models/
+shots/
+
+# Windows shortcut generated for the local venv on each machine
+*.lnk
+
+# Python virtual environment (recreate with 安装环境.ps1)
+.venv/
+venv/
+env/
+
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local build / packaging output
+build/
+dist/
+*.egg-info/
+*.spec
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS junk
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+
+# Local helper scripts and scratch files
+*.log
+*.tmp
+*.part

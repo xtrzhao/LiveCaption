@@ -1,0 +1,6 @@
+# Optional NVIDIA GPU acceleration for CTranslate2.
+# Install with:  .venv\Scripts\python -m pip install -r requirements-gpu.txt
+-r requirements.txt
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cudnn-cu12==9.27.0.42
+nvidia-cuda-nvrtc-cu12==12.9.86

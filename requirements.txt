@@ -1,0 +1,11 @@
+# Core runtime (CPU works out of the box).
+PySide6==6.12.0
+faster-whisper==1.2.1
+ctranslate2==4.8.4
+av==16.0.1
+numpy==2.5.4
+scipy==1.18.1
+SoundCard==0.4.6
+webrtcvad-wheels==2.0.14.post1
+opencc-python-reimplemented==0.1.7
+pypinyin==0.55.0

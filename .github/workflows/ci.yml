@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Syntax, tests and encoding
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile every module
+        shell: pwsh
+        run: python -m py_compile app.py asr.py audio.py config.py hotkeys.py lexicon.py model_store.py overlay.py settings_dialog.py winutil.py
+
+      - name: Run the lexicon and text-cleaning tests
+        shell: pwsh
+        run: python tests/test_text.py
+
+      - name: Check source files are UTF-8 without BOM
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Recurse -File -Include *.py,*.md,*.txt,*.ps1,*.bat,*.yml,*.json -Path . |
+            Where-Object { $_.FullName -notmatch '\\(\.git|\.venv|models|data)\\' }
+          $bad = @()
+          foreach ($f in $files) {
+            $bytes = [System.IO.File]::ReadAllBytes($f.FullName)
+            if ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF) {
+              $bad += "$($f.FullName): contains UTF-8 BOM"
+            }
+          }
+          if ($bad.Count -gt 0) { $bad | ForEach-Object { Write-Error $_ }; exit 1 }
+          Write-Host "Encoding check passed ($($files.Count) files)."
